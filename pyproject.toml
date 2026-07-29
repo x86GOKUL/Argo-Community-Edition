@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argo-community"
+version = "0.1.0"
+description = "Argo Community Edition -- exemplar-free continual learning over feature vectors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = [
+  "continual-learning",
+  "class-incremental",
+  "catastrophic-forgetting",
+  "exemplar-free",
+  "novelty-detection",
+  "lifelong-learning",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# torch is the only hard requirement. The learner reads feature vectors, so a
+# deployment that brings its own backbone installs nothing else -- and the wheel
+# stays `py3-none-any`, one file for every platform.
+dependencies = [
+  "torch>=2.1",
+]
+
+[project.optional-dependencies]
+# Only needed to regenerate the CIFAR-100 feature cache used by the benchmark.
+# Nothing in argo_community itself imports these.
+features = [
+  "timm>=1.0",
+  "torchvision>=0.16",
+  "numpy>=1.24",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "build>=1.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/x86GOKUL/Argo-Community-Edition"
+Issues = "https://github.com/x86GOKUL/Argo-Community-Edition/issues"
+
+[project.scripts]
+argo-community = "argo_community.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["argo_community*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

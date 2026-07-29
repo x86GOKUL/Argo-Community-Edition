@@ -1,0 +1,38 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build artefacts -- the wheel is produced by `python -m build` and by CI,
+# so it is never committed. Attach it to a release instead.
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Saved learners. A bundle contains fitted prototypes and belongs in object
+# storage, not in the repository.
+*.argoc
+*.partial
+
+# Feature caches. `examples/cifar100.py` reads an .npz of encoded features;
+# those are large, are yours, and must never be committed by accident.
+*.npz
+*.pt
+*.pth
+
+
+# Editors and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
